@@ -75,3 +75,12 @@ test("finds a key near the end of a 12 MB file", async () => {
   await writeFile(join(d, "a.js"), "var a=1;".repeat(1_500_000) + `"sk_live_${x(30)}"`);
   assert.equal((await scanFolder(d)).found.length, 1);
 });
+
+test("retries once when a connection drops", async () => {
+  let hits = 0;
+  const srv = createServer((req, res) => (++hits === 1 ? req.socket.destroy() : res.end(good))).listen(0);
+  await scanUrl(`http://127.0.0.1:${srv.address().port}/`);
+  assert.ok(hits >= 2);
+  srv.closeAllConnections();
+  srv.close();
+});

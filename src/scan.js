@@ -50,7 +50,9 @@ export async function scanFolder(path) {
 }
 
 async function get(url) {
-  const res = await fetch(url, { signal: AbortSignal.timeout(15000), headers: { "user-agent": "prodpeek" } });
+  const ask = () => fetch(url, { signal: AbortSignal.timeout(15000), headers: { "user-agent": "prodpeek" } });
+  // One retry, so a brief network hiccup is not reported as a broken file.
+  const res = await ask().catch(ask);
   const text = Number(res.headers.get("content-length")) > MAX ? "" : await res.text();
   return { ok: res.ok, status: res.status, url: res.url, type: res.headers.get("content-type") ?? "", text };
 }
