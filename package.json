@@ -1,0 +1,13 @@
+{
+  "name": "prodpeek",
+  "version": "0.1.0",
+  "description": "See what your built site really ships: leaked keys, source maps, leftover notes and missing link previews.",
+  "type": "module",
+  "bin": { "prodpeek": "bin/prodpeek.js" },
+  "files": ["bin", "src"],
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test" },
+  "keywords": ["secrets", "security", "deploy", "seo", "cli", "preflight"],
+  "author": "Mubashir Dawood",
+  "license": "MIT"
+}
